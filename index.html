@@ -557,9 +557,9 @@
     }
 
     var lg = ctx.createLinearGradient(0, horizon, 0, H);
-    lg.addColorStop(0,    '#0b1e31');
-    lg.addColorStop(0.30, '#08182a');
-    lg.addColorStop(1,    '#08182a');
+    lg.addColorStop(0,    '#081726');
+    lg.addColorStop(0.30, '#061322');
+    lg.addColorStop(1,    '#061322');
     ctx.fillStyle = lg;
     ctx.fillRect(0, horizon, W, H - horizon);
   }
@@ -698,8 +698,8 @@
     // 水下压暗，保证文字清晰
     var dg = mctx.createLinearGradient(0, horizon, 0, H);
     dg.addColorStop(0,    'rgba(3,8,16,0)');
-    dg.addColorStop(0.45, 'rgba(3,8,16,0.30)');
-    dg.addColorStop(1,    'rgba(3,8,16,0.72)');
+    dg.addColorStop(0.45, 'rgba(3,8,16,0.40)');
+    dg.addColorStop(1,    'rgba(2,6,13,0.82)');
     mctx.fillStyle = dg;
     mctx.fillRect(0, horizon, W, H - horizon);
 
@@ -732,8 +732,12 @@
     var vg = mctx.createRadialGradient(cx, H * 0.44, Math.min(W, H) * 0.24, cx, H * 0.44, Math.max(W, H) * 0.86);
     vg.addColorStop(0, 'rgba(0,0,0,0)');
     vg.addColorStop(0.7, 'rgba(0,0,0,0.14)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.40)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.52)');
     mctx.fillStyle = vg;
+    mctx.fillRect(0, 0, W, H);
+
+    // 整体压暗
+    mctx.fillStyle = 'rgba(2,6,14,0.12)';
     mctx.fillRect(0, 0, W, H);
   }
 
@@ -745,10 +749,10 @@
     rot += dt * 0.24;
 
     var sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0,    '#060e1c');
-    sky.addColorStop(0.34, '#08182b');
-    sky.addColorStop(0.62, '#0a1a2d');
-    sky.addColorStop(1,    '#04070e');
+    sky.addColorStop(0,    '#040a14');
+    sky.addColorStop(0.34, '#061220');
+    sky.addColorStop(0.62, '#081422');
+    sky.addColorStop(1,    '#02050a');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, H);
 
