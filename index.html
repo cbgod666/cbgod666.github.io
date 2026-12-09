@@ -154,7 +154,7 @@
       var depth = (sa + 1) * 0.5;
       var tw    = 0.45 + 0.55 * Math.sin(t * 0.0011 * p.sp + p.ph);
       var edge  = 0.78 + 0.55 * Math.pow(Math.abs(ca), 2);
-      var al    = (0.22 + depth * 1.25) * (0.42 + 0.58 * tw) * p.b * edge;
+      var al    = (0.15 + depth * 0.88) * (0.42 + 0.58 * tw) * p.b * edge;
 
       if (al <= 0.012) continue;
 
@@ -211,7 +211,7 @@
       ctx.stroke(back);
 
       ctx.shadowBlur = 13;
-      ctx.strokeStyle = 'rgba(236,248,255,0.34)';
+      ctx.strokeStyle = 'rgba(236,248,255,0.24)';
       ctx.lineWidth = 1.15;
       ctx.stroke(front);
     }
@@ -301,14 +301,14 @@
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
 
-    var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, base * 7);
-    g.addColorStop(0,    'rgba(255,255,255,0.9)');
-    g.addColorStop(0.10, 'rgba(215,240,255,0.5)');
+    var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, base * 5.6);
+    g.addColorStop(0,    'rgba(255,255,255,0.72)');
+    g.addColorStop(0.10, 'rgba(215,240,255,0.36)');
     g.addColorStop(0.34, 'rgba(150,205,255,0.14)');
     g.addColorStop(1,    'rgba(120,180,255,0)');
     ctx.fillStyle = g;
     ctx.beginPath();
-    ctx.arc(sx, sy, base * 7, 0, Math.PI * 2);
+    ctx.arc(sx, sy, base * 5.6, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.translate(sx, sy);
@@ -610,8 +610,8 @@
 
     // 弥散光团
     var g = ctx.createRadialGradient(cx, cyh, 0, cx, cyh, rad);
-    g.addColorStop(0,    'rgba(125,205,255,0.13)');
-    g.addColorStop(0.28, 'rgba(110,192,255,0.11)');
+    g.addColorStop(0,    'rgba(125,205,255,0.085)');
+    g.addColorStop(0.28, 'rgba(110,192,255,0.07)');
     g.addColorStop(0.60, 'rgba(88,168,250,0.045)');
     g.addColorStop(1,    'rgba(70,140,230,0)');
     ctx.fillStyle = g;
@@ -633,12 +633,12 @@
     // 锥形轮廓辉光（贴合树形，边缘柔和）
     var cg = ctx.createLinearGradient(cx - R * 1.04, 0, cx + R * 1.04, 0);
     cg.addColorStop(0,    'rgba(140,200,255,0)');
-    cg.addColorStop(0.28, 'rgba(150,208,255,' + (0.030 * pulse).toFixed(3) + ')');
-    cg.addColorStop(0.5,  'rgba(165,218,255,' + (0.075 * pulse).toFixed(3) + ')');
-    cg.addColorStop(0.72, 'rgba(150,208,255,' + (0.030 * pulse).toFixed(3) + ')');
+    cg.addColorStop(0.28, 'rgba(150,208,255,' + (0.022 * pulse).toFixed(3) + ')');
+    cg.addColorStop(0.5,  'rgba(165,218,255,' + (0.040 * pulse).toFixed(3) + ')');
+    cg.addColorStop(0.72, 'rgba(150,208,255,' + (0.022 * pulse).toFixed(3) + ')');
     cg.addColorStop(1,    'rgba(140,200,255,0)');
 
-    ctx.shadowColor = 'rgba(150,212,255,' + (0.40 * pulse).toFixed(3) + ')';
+    ctx.shadowColor = 'rgba(150,212,255,' + (0.22 * pulse).toFixed(3) + ')';
     ctx.shadowBlur  = R * 0.95;
     ctx.fillStyle   = cg;
     ctx.beginPath();
@@ -724,7 +724,7 @@
 
     mctx.save();
     mctx.globalCompositeOperation = 'lighter';
-    mctx.globalAlpha = 0.48;
+    mctx.globalAlpha = 0.28;
     mctx.drawImage(blurCv, 0, 0, blurCv.width, blurCv.height, 0, 0, W, H);
     mctx.restore();
 
